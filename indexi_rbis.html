@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irbis HVAC - Infrastructure Map | Single Source of Truth</title>
+    
+    <!--
+    ═══════════════════════════════════════════════════════════════════════════════
+    IRBIS HVAC - DIGITAL INFRASTRUCTURE DOCUMENTATION
+    Single Source of Truth | Last Updated: December 22, 2024
+    
+    HOW TO EDIT THIS FILE:
+    1. Go to: https://github.com/irbishvac-docs/infrastructure-map
+    2. Click on "index.html"
+    3. Click the pencil icon (✏️) to edit
+    4. Make your changes
+    5. Scroll to bottom, add description of what you changed
+    6. Click "Commit changes"
+    7. Wait 30 seconds, refresh your browser at: https://irbishvac-docs.github.io/infrastructure-map/
+    
+    IMPORTANT: Every section has <!-- EDIT ZONE --> markers. Look for these!
+    ═══════════════════════════════════════════════════════════════════════════════
+    -->
+    
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════════
+           BASE STYLES - DO NOT EDIT UNLESS YOU KNOW CSS
+           ═══════════════════════════════════════════════════════════════════════ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #006d7a 0%, #00525c 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-section h1 {
+            font-size: 1.8em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .logo-section p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .header-meta {
+            text-align: right;
+            font-size: 0.85em;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            display: flex;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px 0;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar h3 {
+            padding: 0 20px 15px 20px;
+            color: #006d7a;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #00B4D8;
+        }
+        
+        .tab-button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            background: white;
+            color: #333;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .tab-button:hover {
+            background: #f8f9fa;
+            border-left-color: #00B4D8;
+            color: #00B4D8;
+        }
+        
+        .tab-button.active {
+            background: #e6f7fa;
+            border-left-color: #00B4D8;
+            color: #006d7a;
+            font-weight: 600;
+        }
+        
+        /* Content Area */
+        .content {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 40px;
+            min-height: 600px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Typography */
+        .content h1 {
+            color: #006d7a;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #00B4D8;
+            padding-bottom: 15px;
+        }
+        
+        .content h2 {
+            color: #006d7a;
+            font-size: 1.6em;
+            margin: 30px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #FF6B35;
+        }
+        
+        .content h3 {
+            color: #00525c;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        /* Lists */
+        .content ul, .content ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        .content li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: #e6f7fa;
+            border-left: 4px solid #00B4D8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #006d7a;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #FF6B35;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box strong {
+            color: #FF6B35;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .address-later-box {
+            background: #fff4e6;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .address-later-box strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box strong {
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th {
+            background: #006d7a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Code blocks */
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        /* Last Updated */
+        .last-updated {
+            font-size: 0.85em;
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        /* Edit Instructions */
+        .edit-zone-marker {
+            background: #fff9e6;
+            border: 2px dashed #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+            color: #856404;
+        }
+        
+        /* Footer */
+        .footer {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .tab-button {
+                display: inline-block;
+                width: auto;
+                padding: 10px 20px;
+            }
+        }
+        
+        /* Workflow Steps (for CSR Training) */
+        .workflow-step {
+            background: #f8f9fa;
+            border-left: 4px solid #00B4D8;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .workflow-step h2 {
+            border: none;
+            padding-left: 0;
+            margin-top: 0;
+        }
+        
+        .sub-step {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #FF6B35;
+        }
+        
+        .sub-step h3 {
+            color: #FF6B35;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>🦣 IRBIS HVAC</h1>
+                <p>Digital Infrastructure Map & Documentation | SINGLE SOURCE OF TRUTH</p>
+            </div>
+            <div class="header-meta">
+                <div><strong>San Jose, CA</strong></div>
+                <div>Created by: Das Modubashov | Maintained by: IT Team</div>
+                <div style="margin-top: 5px;">Last Updated: December 22, 2024</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <h3>📋 Navigation</h3>
+            <button class="tab-button active" onclick="openTab(event, 'system-overview')">📊 System Overview</button>
+            <button class="tab-button" onclick="openTab(event, 'lead-sources')">📥 Lead Sources</button>
+            <button class="tab-button" onclick="openTab(event, 'gohighlevel')">🎯 GoHighLevel</button>
+            <button class="tab-button" onclick="openTab(event, 'servicetitan')">🔧 ServiceTitan</button>
+            <button class="tab-button" onclick="openTab(event, 'platforms')">🛠️ Technical Stack</button>
+            <button class="tab-button" onclick="openTab(event, 'csr-training')">📚 CSR Training</button>
+            <button class="tab-button" onclick="openTab(event, 'maintenance')">⚙️ Maintenance & Editing</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 1: SYSTEM OVERVIEW
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="system-overview" class="tab-content active">
+                <h1>📊 System Overview</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>This is the complete map of Irbis HVAC's digital infrastructure. Everything flows through these connected systems to capture leads, manage jobs, and serve customers.</p>
+                
+                <h2>🏗️ High-Level Architecture</h2>
+                
+                <div class="info-box">
+                    <strong>💡 THE BIG PICTURE:</strong>
+                    Leads come in from 15+ sources → GoHighLevel (CRM hub) → ServiceTitan (job management) → Dialpad (phone system) → CSRs handle everything
+                </div>
+                
+                <h3>Core System Flow:</h3>
+                <div class="code-block">
+LEAD SOURCES (ads, website, phone, etc.)
+    ↓
+GoHighLevel (CRM - captures & routes leads)
+    ↓
+ServiceTitan (Job Management - books & tracks jobs)
+    ↓
+Dialpad (Phone System - CSR calls & Voice AI)
+    ↓
+CSRs + Technicians (Serve customers)
+                </div>
+                
+                <h2>🎯 Core Systems (The Big 4)</h2>
+                
+                <table>
+                    <tr>
+                        <th>System</th>
+                        <th>Purpose</th>
+                        <th>Key Function</th>
+                    </tr>
+                    <tr>
+                        <td><strong>GoHighLevel (GHL)</strong></td>
+                        <td>CRM & Automation Hub</td>
+                        <td>Captures all leads, manages conversations, automates follow-ups, tracks pipeline stages</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ServiceTitan (ST)</strong></td>
+                        <td>Job Management</td>
+                        <td>Books appointments, dispatches techs, tracks jobs, sends confirmations, generates invoices</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dialpad</strong></td>
+                        <td>Phone System</td>
+                        <td>Routes calls to CSRs, records conversations, connects to Voice AI, internal team communication</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RetellAI</strong></td>
+                        <td>Voice AI Platform</td>
+                        <td>Answers calls after hours & when CSRs busy, qualifies leads, collects info, creates callbacks</td>
+                    </tr>
+                </table>
+                
+                <h2>🔗 Integration Layer</h2>
+                
+                <p><strong>Zapier</strong> connects everything together:</p>
+                <ul>
+                    <li>Website forms → Zapier → GHL → ServiceTitan</li>
+                    <li>Email leads (Switch Is On, Rheem) → Zapier email parser → GHL/ST</li>
+                    <li>ReferPro referrals → Zapier → GHL callback stage</li>
+                    <li>ServiceTitan job updates → Zapier → GHL stage changes</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL:</strong> GHL is polling ServiceTitan every 15 minutes for updates. Not real-time, but close enough.
+                </div>
+                
+                <h2>📞 Phone Call Routing</h2>
+                
+                <p><strong>How calls flow through the system:</strong></p>
+                <ol>
+                    <li><strong>Customer calls</strong> a GHL tracking number (appears on ads/website)</li>
+                    <li><strong>GHL logs</strong> the call source (which ad/page it came from)</li>
+                    <li><strong>Call forwards</strong> to ServiceTitan campaign number (for ST tracking)</li>
+                    <li><strong>ST forwards</strong> to Dialpad</li>
+                    <li><strong>Dialpad routes</strong> to either:
+                        <ul>
+                            <li>Available CSR (business hours, team available)</li>
+                            <li>RetellAI Voice AI (after hours OR team busy)</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <div class="code-block">
+Customer Dials → GHL Number → ST Campaign Number → Dialpad → CSR or Voice AI
+                </div>
+                
+                <h2>🌐 Website Infrastructure</h2>
+                
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Details</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Main Website</strong></td>
+                        <td>irbishvac.com - Built in Webflow, hosted on Webflow, domain managed in Squarespace</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Landing Pages</strong></td>
+                        <td>call.irbishvac.com - Separate Webflow project for paid ads (Google/Facebook/TikTok)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forms</strong></td>
+                        <td>Webflow native forms → Zapier → GHL → ServiceTitan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tracking</strong></td>
+                        <td>UTM parameters captured by Webflow, preserved through session, passed to GHL/ST</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consent</strong></td>
+                        <td>Termly banner blocks all tracking scripts until user consents</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Widgets</strong></td>
+                        <td>ServiceTitan Schedule Pro (booking), GHL WebChat (live chat), RetellAI (voice)</td>
+                    </tr>
+                </table>
+                
+                <h2>📊 Data Flow Examples</h2>
+                
+                <h3>Example 1: Google Ad Lead (Form Submission)</h3>
+                <div class="code-block">
+1. User clicks Google Ad with UTMs
+2. Lands on call.irbishvac.com/ac-repair (UTMs captured)
+3. Fills out form with name, phone, service needed
+4. Form submits to Webflow
+5. Zapier receives form data + UTMs
+6. Zapier creates opportunity in GHL with source = "Google Ads"
+7. Zapier creates customer in ServiceTitan with same data
+8. GHL sends greeting SMS automatically
+9. Email notification → support@irbishvac.com
+10. CSR takes over conversation in GHL
+                </div>
+                
+                <h3>Example 2: Phone Call from GBP</h3>
+                <div class="code-block">
+1. Customer sees Irbis on Google Business Profile
+2. Clicks "Call" button (669-669-3203 - GHL number)
+3. Call logs in GHL as "GBP San Jose" source
+4. Forwards to ST campaign number for tracking
+5. Forwards to Dialpad
+6. Dialpad routes to available CSR
+7. CSR answers, creates opportunity in GHL manually
+8. CSR assigns to themselves in ST Bookings
+9. Call recorded in Dialpad for Lace AI analysis
+                </div>
+                
+                <h3>Example 3: After-Hours Voice AI Call</h3>
+                <div class="code-block">
+1. Customer calls after 6pm
+2. GHL number → ST number → Dialpad
+3. Dialpad detects "closed hours", routes to RetellAI
+4. RetellAI answers, qualifies lead, collects info
+5. RetellAI creates opportunity in GHL (Callback stage)
+6. Email with AI summary → support@irbishvac.com
+7. Next morning, CSR calls customer back
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO BE ADDRESSED:</strong>
+                    <ul>
+                        <li>Exact RetellAI call flow (before or after Dialpad?) - needs confirmation</li>
+                        <li>Voice AI opportunity creation logic (new every time? or updates existing?) - needs NSA clarification</li>
+                        <li>Website chat widget stage mapping - where do these opportunities start?</li>
+                    </ul>
+                </div>
+                
+                <!-- EDIT ZONE: System Overview -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO EDIT SYSTEM OVERVIEW:</strong><br>
+                    Look for the comment <code>&lt;!-- EDIT ZONE: System Overview --&gt;</code> in the HTML.<br>
+                    Add new systems, update architecture, modify tables as needed.<br>
+                    Keep explanations simple - anyone should understand without technical background.
+                </div>
+            </div>
+            
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 2: LEAD SOURCES
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="lead-sources" class="tab-content">
+                <h1>📥 Lead Sources</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>Complete inventory of every channel that generates leads for Irbis HVAC. Each source has specific tracking and attribution methods.</p>
+                
+                <div class="info-box">
+                    <strong>💡 GOAL:</strong> Ultimate goal is to use GHL as the ONLY lead reporting platform. All sources should properly attribute to GHL Opportunity Source field so CSRs can filter and report accurately.
+                </div>
+                
+                <h2>💰 PAID ADVERTISING CHANNELS</h2>
+                
+                <!-- Google Ads -->
+                <div class="workflow-step">
+                    <h3>🎯 Google Ads</h3>
+                    <p><strong>Type:</strong> Paid Search & Display</p>
+                    <p><strong>Monthly Spend:</strong> Part of $7,000+ total Google spend</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Ads drive traffic to landing pages on <code>call.irbishvac.com</code></li>
+                        <li>Landing pages for specific services (AC repair, furnace install, etc.)</li>
+                        <li>Each landing page has unique phone number (GHL tracking number)</li>
+                        <li>Customers can: call, text, or fill form</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li><strong>Calls/Texts:</strong> Static phone number per service (e.g., 408-351-6625 for water heater repair)</li>
+                        <li><strong>Forms:</strong> UTM parameters captured + passed through Webflow → Zapier → GHL</li>
+                    </ul>
+                    
+                    <p><strong>Phone Number Examples:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Service</th>
+                            <th>GHL Public Number</th>
+                            <th>ST Forwarding Number</th>
+                        </tr>
+                        <tr>
+                            <td>Water Heater Repair</td>
+                            <td>408-351-6625</td>
+                            <td>408-915-5409</td>
+                        </tr>
+                        <tr>
+                            <td>AC Repair</td>
+                            <td>408-413-5237</td>
+                            <td>408-915-5421</td>
+                        </tr>
+                        <tr>
+                            <td>Heat Pump Install</td>
+                            <td>408-521-1272</td>
+                            <td>408-915-5415</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="address-later-box">
+                        <strong>⚠️ KNOWN LIMITATION:</strong> Without dynamic call tracking, cannot differentiate between multiple Google Ad campaigns landing on same page. Future: implement dynamic number insertion for campaign-level attribution.
+                    </div>
+                </div>
+                
+                <!-- Facebook & TikTok Ads -->
+                <div class="workflow-step">
+                    <h3>📱 Facebook Ads & TikTok Ads</h3>
+                    <p><strong>Type:</strong> Paid Social</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Same landing page structure as Google Ads (call.irbishvac.com)</li>
+                        <li>Same phone numbers, forms, and text options</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li><strong>Forms:</strong> UTM parameters (utm_source=facebook or utm_source=tiktok)</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ CURRENT ISSUE:</strong> Calls from Facebook/TikTok ads are misattributed as Google Ads because they use same static phone numbers. This will be resolved when dynamic call tracking is implemented.
+                    </div>
+                </div>
+                
+                <!-- Google LSA -->
+                <div class="workflow-step">
+                    <h3>🌟 Google Local Services Ads (LSA)</h3>
+                    <p><strong>Type:</strong> Paid Local Ads</p>
+                    <p><strong>Monthly Spend:</strong> Part of $7,000+ total Google spend</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Customers message or call directly through Google LSA platform</li>
+                        <li>Direct integration between Google LSA and GoHighLevel</li>
+                        <li>Leads appear automatically in GHL with "Google Local Services" source</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li><strong>Automatic</strong> via direct integration</li>
+                        <li>No phone number or UTM tracking needed</li>
+                    </ul>
+                    
+                    <div class="address-later-box">
+                        <strong>📝 TO DO:</strong> Currently NO email notifications sent for LSA text leads. Need to enable notifications so CSRs know when new LSA messages arrive.
+                    </div>
+                    
+                    <div class="address-later-box">
+                        <strong>📝 TO CLARIFY WITH NSA:</strong> Confirm whether LSA also syncs to ServiceTitan automatically or requires manual entry.
+                    </div>
+                </div>
+                
+                <h2>🌐 ORGANIC & FREE CHANNELS</h2>
+                
+                <!-- Google Business Profile -->
+                <div class="workflow-step">
+                    <h3>📍 Google Business Profile (GBP)</h3>
+                    <p><strong>Type:</strong> Organic Local Search</p>
+                    <p><strong>Location:</strong> GBP San Jose</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Customer finds Irbis on Google Maps or local search</li>
+                        <li>Clicks "Call" or "Website" button on GBP listing</li>
+                        <li>Phone number: <strong>669-669-3203</strong> (GHL tracking number)</li>
+                        <li>Website button links to main site with UTM parameters (in settings)</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li><strong>Calls:</strong> Phone number 669-669-3203 (dedicated to GBP)</li>
+                        <li><strong>Website clicks:</strong> UTM parameters (utm_campaign=google_business_profile)</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ BLOCKER:</strong> UTM parameters added in GBP settings are not showing up when users click website button. Google appears to be stripping them. Currently relying on phone number attribution only.
+                    </div>
+                </div>
+                
+                <!-- Google Organic -->
+                <div class="workflow-step">
+                    <h3>🔍 Google Organic Search</h3>
+                    <p><strong>Type:</strong> Organic SEO</p>
+                    <p><strong>Monthly Spend:</strong> Part of $7,000+ total Google spend (SEO services)</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Customers search Google, find irbishvac.com organically</li>
+                        <li>Land on main website (not call.irbishvac.com)</li>
+                        <li>Can: call, text, fill form, use live chat, or book via ST widget</li>
+                    </ul>
+                    
+                    <p><strong>Lead Capture Methods:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Method</th>
+                            <th>Tracking</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>Phone Call</td>
+                            <td>Various GHL numbers on site</td>
+                            <td>✅ Working</td>
+                        </tr>
+                        <tr>
+                            <td>Contact Form</td>
+                            <td>UTM capture + Webflow → Zapier → GHL</td>
+                            <td>✅ Working</td>
+                        </tr>
+                        <tr>
+                            <td>Live Chat Widget</td>
+                            <td>GHL WebChat widget</td>
+                            <td>❓ Needs testing</td>
+                        </tr>
+                        <tr>
+                            <td>ST Scheduling Widget</td>
+                            <td>Direct booking in ServiceTitan</td>
+                            <td>❓ Needs testing</td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td>support@irbishvac.com</td>
+                            <td>✅ Working</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li>Leads with <strong>empty UTM parameters</strong> are tagged as "organic/website" in GHL</li>
+                        <li>NSA requested to create automation to tag empty UTMs as organic</li>
+                    </ul>
+                    
+                    <div class="address-later-box">
+                        <strong>📝 ATTRIBUTION CHALLENGE:</strong> How to differentiate:
+                        <ul>
+                            <li>Direct traffic (typed URL)</li>
+                            <li>Google Organic (searched and clicked)</li>
+                            <li>Referral traffic (clicked from another site)</li>
+                        </ul>
+                        All have empty UTM. Need referrer tracking or accept limitation.
+                    </div>
+                </div>
+                
+                <!-- Social Organic -->
+                <div class="workflow-step">
+                    <h3>💬 Social Media (Organic)</h3>
+                    <p><strong>Platforms:</strong> Facebook, Instagram, Reddit, Nextdoor</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Posts, profile links, community recommendations</li>
+                        <li>Direct messages on social platforms</li>
+                        <li>Links to website or phone numbers in bio</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li>When possible, use UTM links in social posts (utm_source=facebook, utm_medium=organic)</li>
+                        <li>Otherwise, rely on customer stating "found you on Facebook/Instagram/etc"</li>
+                    </ul>
+                </div>
+                
+                <h2>🏢 THIRD-PARTY PLATFORMS</h2>
+                
+                <!-- Switch Is On -->
+                <div class="workflow-step">
+                    <h3>⚡ Switch Is On</h3>
+                    <p><strong>Type:</strong> Electrification Lead Platform</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Platform sends leads via email to support@irbishvac.com</li>
+                        <li>Zapier email parser extracts: name, phone, address, service type</li>
+                        <li>Automatically creates opportunity in GHL and customer in ServiceTitan</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li>Source field populated as "Switch Is On"</li>
+                    </ul>
+                    
+                    <div class="success-box">
+                        <strong>✅ STATUS:</strong> Integration working via Zapier email parser. Emails have standardized format.
+                    </div>
+                </div>
+                
+                <!-- Rheem Pro -->
+                <div class="workflow-step">
+                    <h3>🌡️ Rheem Pro</h3>
+                    <p><strong>Type:</strong> Manufacturer Lead Program</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Same process as Switch Is On</li>
+                        <li>Email to support@irbishvac.com</li>
+                        <li>Zapier email parser → GHL → ST</li>
+                    </ul>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li>Source field populated as "Rheem Pro"</li>
+                    </ul>
+                    
+                    <div class="success-box">
+                        <strong>✅ STATUS:</strong> Integration working via Zapier email parser.
+                    </div>
+                </div>
+                
+                <!-- Carrier -->
+                <div class="workflow-step">
+                    <h3>❄️ Carrier</h3>
+                    <p><strong>Type:</strong> Manufacturer Lead Program</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Leads sent via email to support@irbishvac.com</li>
+                        <li><strong>Only provides address</strong> - no name or phone number</li>
+                        <li>CSR must contact customer to get phone number</li>
+                    </ul>
+                    
+                    <p><strong>Current Process:</strong></p>
+                    <ul>
+                        <li>CSR manually creates opportunity in GHL after obtaining contact info</li>
+                        <li>No automation currently (not worth it due to lack of contact info in email)</li>
+                    </ul>
+                </div>
+                
+                <!-- EnergySage -->
+                <div class="workflow-step">
+                    <h3>☀️ EnergySage</h3>
+                    <p><strong>Type:</strong> Solar Lead Platform</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Platform has its own portal for lead notifications</li>
+                        <li>Attempted GHL integration but failed</li>
+                        <li>Google Sheets Zapier integration created but has no history (likely not working)</li>
+                    </ul>
+                    
+                    <p><strong>Current Process:</strong></p>
+                    <ul>
+                        <li>CSR checks EnergySage platform manually</li>
+                        <li>Manually creates opportunity in GHL and customer in ST</li>
+                        <li>Platform not very active for Irbis</li>
+                    </ul>
+                </div>
+                
+                <!-- Quilt -->
+                <div class="workflow-step">
+                    <h3>🔥 Quilt</h3>
+                    <p><strong>Type:</strong> Heat Pump Lead Platform</p>
+                    
+                    <p><strong>Status:</strong> Similar to EnergySage - Google Sheets integration attempted but not working. CSR manual entry required.</p>
+                </div>
+                
+                <!-- Yelp -->
+                <div class="workflow-step">
+                    <h3>⭐ Yelp (2 Accounts)</h3>
+                    <p><strong>Type:</strong> Review/Lead Platform</p>
+                    
+                    <p><strong>Current Status:</strong></p>
+                    <ul>
+                        <li>Two Yelp accounts exist</li>
+                        <li>Not currently connected to GHL</li>
+                        <li>Calls could potentially be routed to GHL tracking numbers</li>
+                    </ul>
+                    
+                    <div class="address-later-box">
+                        <strong>📝 TO DECIDE:</strong> Is it worth connecting Yelp to GHL? What's the lead volume from Yelp? Evaluate ROI of integration effort.
+                    </div>
+                </div>
+                
+                <h2>🎯 SPECIAL LEAD SOURCES</h2>
+                
+                <!-- Typeform -->
+                <div class="workflow-step">
+                    <h3>📋 Typeform (Online Estimate Tool)</h3>
+                    <p><strong>Type:</strong> Interactive Form</p>
+                    <p><strong>Primary Channel:</strong> Facebook Ads</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>Multi-step form for customers to get instant pricing estimates</li>
+                        <li>Used primarily for Facebook ad campaigns</li>
+                        <li>Special 4-message automation sequence (NOT standard lead flow)</li>
+                    </ul>
+                    
+                    <p><strong>Automation Sequence:</strong></p>
+                    <ol>
+                        <li><strong>Immediately:</strong> Tim intro + video + book with Comfort Advisor</li>
+                        <li><strong>Wait 30 minutes:</strong> Message 1</li>
+                        <li><strong>Wait 1 day:</strong> Message 2 (savings + customer story)</li>
+                        <li><strong>Wait 1 day:</strong> Message 3 (this week: free heating with AC)</li>
+                        <li><strong>Wait 1 day:</strong> Message 4 (48 hours: $690 off)</li>
+                        <li><strong>Wait 1 day:</strong> Message 5 (final push)</li>
+                        <li><strong>Move to Lead Nurture</strong> (monthly follow-up campaign)</li>
+                    </ol>
+                    
+                    <div class="address-later-box">
+                        <strong>📝 FLOW QUESTION:</strong> After Typeform sequence ends, should leads go to "Lead Nurture" (monthly) or "Follow Up" stage for CSR outreach? Current: Lead Nurture. These are high-value estimate leads - may need more aggressive follow-up.
+                    </div>
+                </div>
+                
+                <!-- ReferPro -->
+                <div class="workflow-step">
+                    <h3>🤝 ReferPro (Referral Program)</h3>
+                    <p><strong>Type:</strong> Automated Referral System</p>
+                    
+                    <p><strong>How It Works:</strong></p>
+                    <ul>
+                        <li>When job is marked complete in ServiceTitan, ReferPro automatically sends referral request message to customer</li>
+                        <li>Customer refers someone via ReferPro platform</li>
+                        <li>Zapier automation pushes referral into GHL <strong>Callback stage</strong></li>
+                        <li>CSR calls referred customer</li>
+                    </ul>
+                    
+                    <p><strong>Why ReferPro instead of GHL:</strong></p>
+                    <ul>
+                        <li>ReferPro has better referral tracking and reward management</li>
+                        <li>Automated reward fulfillment</li>
+                        <li>GHL review/refer automation is disabled - ReferPro handles all of this</li>
+                    </ul>
+                    
+                    <div class="success-box">
+                        <strong>✅ STATUS:</strong> Working well. Keep using ReferPro. GHL only receives the callback notification.
+                    </div>
+                </div>
+                
+                <!-- Direct Mail -->
+                <div class="workflow-step">
+                    <h3>📬 Direct Mail</h3>
+                    <p><strong>Vendors:</strong> MailSharks, LetterLabs</p>
+                    
+                    <p><strong>Attribution Method:</strong></p>
+                    <ul>
+                        <li>Unique phone numbers on mailers (if applicable)</li>
+                        <li>Or customer mentions "got your postcard/letter"</li>
+                    </ul>
+                    
+                    <div class="address-later-box">
+                        <strong>📝 TO CLARIFY:</strong> Are these vendors currently active? What's the tracking setup? Need more details on direct mail programs.
+                    </div>
+                </div>
+                
+                <h2>📊 Lead Source Summary</h2>
+                
+                <table>
+                    <tr>
+                        <th>Source Category</th>
+                        <th>Specific Sources</th>
+                        <th>Integration Status</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Paid Google</strong></td>
+                        <td>Google Ads, Google LSA</td>
+                        <td>✅ Working (LSA notifications needed)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paid Social</strong></td>
+                        <td>Facebook Ads, TikTok Ads</td>
+                        <td>⚠️ Call attribution issue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Organic Google</strong></td>
+                        <td>GBP, Organic Search</td>
+                        <td>✅ Working (GBP UTM issue)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Social Organic</strong></td>
+                        <td>Facebook, Instagram, Reddit, Nextdoor</td>
+                        <td>✅ Working (manual attribution)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3rd Party Auto</strong></td>
+                        <td>Switch Is On, Rheem Pro</td>
+                        <td>✅ Working (email parser)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3rd Party Manual</strong></td>
+                        <td>Carrier, EnergySage, Quilt</td>
+                        <td>⚠️ CSR manual entry required</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Referrals</strong></td>
+                        <td>ReferPro</td>
+                        <td>✅ Working perfectly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Special</strong></td>
+                        <td>Typeform, Direct Mail, Yelp</td>
+                        <td>📝 Needs review/clarification</td>
+                    </tr>
+                </table>
+                
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL FOR ALL SOURCES:</strong> Every lead MUST have "Opportunity Source" and "Lead Source" fields populated. CSRs filter by these fields - if missing, leads are invisible to assigned CSRs.
+                </div>
+                
+                <!-- EDIT ZONE: Lead Sources -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO ADD A NEW LEAD SOURCE:</strong><br>
+                    1. Copy any <code>&lt;div class="workflow-step"&gt;</code> block above<br>
+                    2. Paste it in the appropriate section (Paid/Organic/3rd Party)<br>
+                    3. Update the content: name, type, how it works, attribution method<br>
+                    4. Add to summary table at bottom<br>
+                    5. Commit changes to GitHub
+                </div>
+            </div>
+            
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 3: GOHIGHLEVEL
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="gohighlevel" class="tab-content">
+                <h1>🎯 GoHighLevel System</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>GoHighLevel (GHL) is the central nervous system of Irbis HVAC's lead management. Every lead flows through GHL stages, triggering automations and notifications.</p>
+                
+                <div class="info-box">
+                    <strong>💡 GHL'S ROLE:</strong> GHL captures leads from all sources, manages conversations (SMS/email/chat), triggers automations, tracks pipeline stages, and syncs critical data to ServiceTitan.
+                </div>
+                
+                <h2>📊 Pipeline Stages Overview</h2>
+                
+                <p>Every opportunity in GHL moves through stages based on customer interaction and CSR activity:</p>
+                
+                <table>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Purpose</th>
+                        <th>Who/What Moves It</th>
+                    </tr>
+                    <tr>
+                        <td><strong>New Lead</strong></td>
+                        <td>Initial capture, greeting sent</td>
+                        <td>Auto (when lead created)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow Up</strong></td>
+                        <td>Active CSR outreach + automated messages</td>
+                        <td>Auto after 1 day OR CSR manual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Callback</strong></td>
+                        <td>Voice AI calls, ReferPro referrals</td>
+                        <td>Auto (Voice AI or ReferPro)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lead Nurture</strong></td>
+                        <td>Long-term monthly messages</td>
+                        <td>Auto after 7 days no booking</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estimate Sent</strong></td>
+                        <td>SMS follow-up on estimates</td>
+                        <td>Auto (ST trigger) OR CSR manual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Job Scheduled</strong></td>
+                        <td>Appointment booked</td>
+                        <td>Auto (ST sync every 15min)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Job In Progress</strong></td>
+                        <td>Tech on site, job underway</td>
+                        <td>Auto (ST trigger) - GHL paused</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Disposition</strong></td>
+                        <td>Dead/disqualified leads</td>
+                        <td>Auto (ST cancellation) OR CSR manual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Nurture</strong></td>
+                        <td>Past customers, quarterly check-ins</td>
+                        <td>Auto (ST job complete)</td>
+                    </tr>
+                </table>
+                
+                <h2>📝 STAGE 1: New Lead</h2>
+                
+                <p><strong>What Happens:</strong></p>
+                <ol>
+                    <li>Lead created in GHL (from any source)</li>
+                    <li><strong>Greeting message</strong> automatically sent (SMS or email, source-specific)</li>
+                    <li><strong>Email notification</strong> → support@irbishvac.com with opportunity details</li>
+                    <li>CSR immediately takes over conversation</li>
+                </ol>
+                
+                <p><strong>Greeting Messages (Source-Specific):</strong></p>
+                
+                <div class="workflow-step">
+                    <p><strong>Facebook Form:</strong></p>
+                    <p><em>"Hey [Name]. It's Tim from Irbis HVAC. We got your request for assistance and wanted to know the best time to proceed with an appointment. When works best for you? Please let me know as soon as you can so that we can place you on our calendar."</em></p>
+                </div>
+                
+                <div class="workflow-step">
+                    <p><strong>Google Form / Website Form:</strong></p>
+                    <p><em>"Hey [Name], it's Tim from Irbis HVAC. We got your submission, when might be a good time to schedule an appointment? Let me know and we can get something on the calendar."</em></p>
+                </div>
+                
+                <div class="workflow-step">
+                    <p><strong>Angi (Third Party):</strong></p>
+                    <p><em>"Hey [Name]. It's Tim here, I wanted to provide some brief information about Irbis HVAC in case you haven't yet decided on a company to work with. We offer fair pricing, thorough assessments, our staff is dedicated and our team actually shows up on time. If you'd like to schedule an appointment with us, just let me know when might work best. Looking forward to hearing from you."</em></p>
+                </div>
+                
+                <p><strong>Special Cases:</strong></p>
+                <ul>
+                    <li><strong>Typeform leads:</strong> Skip "New Lead" stage → go directly to Typeform workflow</li>
+                    <li><strong>Website live chat:</strong> No greeting (already in conversation)</li>
+                </ul>
+                
+                <div class="success-box">
+                    <strong>✅ WORKING:</strong> Automated greeting + CSR notification functioning properly.
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO CLARIFY WITH NSA:</strong> Confirm exact trigger conditions for greeting (every new opportunity? or only new contacts?). Also clarify website chat widget flow.
+                </div>
+                
+                <h2>📝 STAGE 2: Follow Up</h2>
+                
+                <p><strong>Entry Trigger:</strong> Lead moves here after 1 day in New Lead, OR CSR manually moves</p>
+                
+                <p><strong>Dual System:</strong></p>
+                <ol>
+                    <li><strong>CSR Manual Follow-Up:</strong> CSRs track attempts using custom "Follow-Ups" field (1st, 2nd, 3rd, 4th, 5th)</li>
+                    <li><strong>Automated Supplement:</strong> NSA's 4-message sequence runs in parallel</li>
+                </ol>
+                
+                <p><strong>Automated 4-Message Sequence:</strong></p>
+                
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>SMS</th>
+                        <th>Email</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>"Hey [Name], It's Tim here from Irbis HVAC. Are you available this week? Let me know what works best..."</td>
+                        <td>Subject: re: Irbis HVAC<br>"Hi [Name]. Tim here just wanted to check in. Any questions for us?..."</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>"Hey [Name], please let me know if you'd like to schedule a time with us. If you can leave a few days that might work well for you, I can see what times we have available. - Tim"</td>
+                        <td>Subject: Your appointment w/ Irbis HVAC<br>"Tim here, please let me know if you'd like to schedule a time..."</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>"Hey [Name]. Any day this week that might work for you? Also, let me know if morning or afternoon is preferred. -Tim"</td>
+                        <td>(SMS only)</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>"Hi [Name]. Haven't heard back from you yet. Would you mind letting me know if you are still planning to schedule an appointment with us? -Tim"</td>
+                        <td>(SMS only)</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Resolution After 7 Days:</strong></p>
+                <ul>
+                    <li><strong>Booked:</strong> CSR books in ServiceTitan → Auto moves to "Job Scheduled"</li>
+                    <li><strong>Not Booked:</strong> CSR manually moves to "Lead Nurture" (monthly campaigns)</li>
+                </ul>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO CLARIFY WITH NSA:</strong> 
+                    <ul>
+                        <li>If CSR manually texts lead, does automation pause? Or both run?</li>
+                        <li>What's the exact timing for automated messages?</li>
+                        <li>When does automation know to stop? (if booked, or if CSR engaged?)</li>
+                    </ul>
+                </div>
+                
+                <h2>📝 STAGE 3: Callback</h2>
+                
+                <p><strong>Entry Trigger:</strong> Voice AI handled call OR ReferPro referral</p>
+                
+                <p><strong>What Happens:</strong></p>
+                <ol>
+                    <li>Opportunity lands in Callback stage</li>
+                    <li>Email notification → support@irbishvac.com with:
+                        <ul>
+                            <li>Contact info</li>
+                            <li>AI call summary (for Voice AI calls)</li>
+                            <li>Referral source (for ReferPro)</li>
+                            <li>Opportunity Source</li>
+                            <li>GHL link</li>
+                        </ul>
+                    </li>
+                    <li>CSR calls customer back</li>
+                    <li>CSR manually moves to appropriate stage:
+                        <ul>
+                            <li>Job Scheduled (if booked)</li>
+                            <li>Follow Up (if needs more outreach)</li>
+                            <li>Disposition (if DQ'd)</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO CLARIFY WITH NSA:</strong>
+                    <ul>
+                        <li>Does Voice AI create NEW opportunity every call? Or updates existing contact?</li>
+                        <li>Can Voice AI currently book appointments? (Das said no, but needs confirmation)</li>
+                        <li>What's included in AI call summary email?</li>
+                    </ul>
+                </div>
+                
+                <h2>📝 STAGE 4: Lead Nurture</h2>
+                
+                <p><strong>Entry Trigger:</strong> Lead not booked after 7-day follow-up cycle OR Typeform sequence ended OR Estimate dismissed in ST</p>
+                
+                <p><strong>What Happens:</strong> Monthly automated email + SMS campaigns to keep Irbis top-of-mind</p>
+                
+                <p><strong>12-Month Campaign:</strong> (Condensed view - see NSA doc for full content)</p>
+                
+                <table>
+                    <tr>
+                        <th>Month</th>
+                        <th>Theme</th>
+                    </tr>
+                    <tr>
+                        <td>January</td>
+                        <td>Happy New Year - Heating check-in</td>
+                    </tr>
+                    <tr>
+                        <td>February</td>
+                        <td>Staying warm this month?</td>
+                    </tr>
+                    <tr>
+                        <td>March</td>
+                        <td>Spring's around corner - A/C ready?</td>
+                    </tr>
+                    <tr>
+                        <td>April</td>
+                        <td>Doing A/C tune-ups this week</td>
+                    </tr>
+                    <tr>
+                        <td>May</td>
+                        <td>A/C feeling weak? Quick tune-up</td>
+                    </tr>
+                    <tr>
+                        <td>June</td>
+                        <td>How's your A/C holding up?</td>
+                    </tr>
+                    <tr>
+                        <td>July</td>
+                        <td>Mid-summer check-in</td>
+                    </tr>
+                    <tr>
+                        <td>August</td>
+                        <td>System struggling? End-of-summer tune-up</td>
+                    </tr>
+                    <tr>
+                        <td>September</td>
+                        <td>Heater tune-ups starting</td>
+                    </tr>
+                    <tr>
+                        <td>October</td>
+                        <td>Heater running? Check before winter</td>
+                    </tr>
+                    <tr>
+                        <td>November</td>
+                        <td>Need anything before holidays?</td>
+                    </tr>
+                    <tr>
+                        <td>December</td>
+                        <td>Happy Holidays - we appreciate you</td>
+                    </tr>
+                </table>
+                
+                <div class="success-box">
+                    <strong>✅ STATUS:</strong> Monthly nurture content approved and working. Keeps leads warm long-term.
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 QUESTION:</strong> If someone in Lead Nurture for 6+ months THEN books, do they move to Customer Nurture? How is transition tracked?
+                </div>
+                
+                <h2>📝 STAGE 5: Estimate Sent</h2>
+                
+                <p><strong>Entry Trigger:</strong> Estimate created in ServiceTitan (not yet sold)</p>
+                
+                <p><strong>What Happens:</strong> SMS-only follow-up sequence (3 messages)</p>
+                
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Message</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>"Hi [Name]. Thank you for choosing Irbis HVAC, It's Tim here and I appreciate your trust in us. Wanted to circle back on the estimate we sent over for [Address]. I am here to discuss next steps or answer any questions you might have. Did you have any questions?"</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>"Hi [Name], hope you're having a fantastic day. It's Tim here from Irbis HVAC, just wanted to ask if you have any updates on the estimate we provided you?"</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>"Hi [Name], it's Tim from Irbis HVAC, I just wanted to remind you. Your estimate for [Address] is expiring soon. Are there any questions you have about anything? Just text me back if you do."</td>
+                    </tr>
+                </table>
+                
+                <div class="warning-box">
+                    <strong>⚠️ IMPORTANT:</strong> ServiceTitan handles estimate EMAIL follow-ups (with nice design). GHL only sends SMS. Do NOT enable email in this workflow - will duplicate ST emails.
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO DO:</strong> Confirm GHL estimate emails are disabled (not just removed from doc).
+                </div>
+                
+                <h2>📝 STAGE 6: Job Scheduled</h2>
+                
+                <p><strong>Entry Trigger:</strong> Job booked in ServiceTitan → API sync (every 15 min) → GHL stage update</p>
+                
+                <p><strong>What Happens:</strong></p>
+                <ol>
+                    <li>Opportunity moves to "Job Scheduled" in GHL</li>
+                    <li>Introductory message sent (SMS + email)</li>
+                    <li><strong>ServiceTitan</strong> handles all appointment confirmations and reminders</li>
+                </ol>
+                
+                <p><strong>Intro Message:</strong></p>
+                <p><em>"Hi [Name], it's Tim and I wanted to thank you again for booking your appointment with Irbis HVAC. We truly appreciate the opportunity to help take care of your home. I just sent you an email with a little more information about who we are and what you can expect from us..."</em></p>
+                
+                <div class="success-box">
+                    <strong>✅ WORKING:</strong> ST → GHL sync functioning. Intro message sends successfully.
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO CLARIFY WITH NSA:</strong> When ST Scheduling Widget is used on website, does it create opportunity in GHL first (then → Job Scheduled), or directly in ST (then pulls to GHL)?
+                </div>
+                
+                <h2>📝 STAGE 7: Job In Progress</h2>
+                
+                <p><strong>Entry Trigger:</strong> ServiceTitan marks job as "In Progress" (tech on site)</p>
+                
+                <p><strong>What Happens:</strong></p>
+                <ul>
+                    <li>Opportunity moves to "Job In Progress" in GHL</li>
+                    <li><strong>GHL automations PAUSED</strong> - ServiceTitan handles everything during job execution</li>
+                    <li>This is essentially a status indicator, not an action stage</li>
+                </ul>
+                
+                <div class="address-later-box">
+                    <strong>📝 QUESTION:</strong> Does this stage need to exist if GHL is just paused? Consider removing if it causes confusion or leads to get stuck.
+                </div>
+                
+                <h2>📝 STAGE 8: Job Canceled</h2>
+                
+                <p><strong>Entry Trigger:</strong> Job canceled in ServiceTitan</p>
+                
+                <p><strong>What Happens:</strong> Reschedule attempt sequence (2 messages)</p>
+                
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Message</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>"Hey [Name], It's Tim here and I'm sorry to hear that your plans changed. But I can get you back on a schedule! What day and time would be more convenient to reschedule?"</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>"Hey [Name], when would you like to reschedule? Let me know, Tim from Irbis HVAC"</td>
+                    </tr>
+                </table>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO CLARIFY WITH NSA:</strong> After 2 reschedule attempts, where do these opportunities go? Follow Up? Disposition? Or stay in Job Canceled indefinitely?
+                </div>
+                
+                <h2>📝 STAGE 9: Disposition</h2>
+                
+                <p><strong>Entry Trigger:</strong> Lead disqualified OR ServiceTitan cancellation with specific reason</p>
+                
+                <p><strong>Disposition Categories (with tags):</strong></p>
+                <ul>
+                    <li>Price Issue</li>
+                    <li>Went with Competitor</li>
+                    <li>Customer Not Home</li>
+                    <li>Duplicate Entry</li>
+                    <li>Job Cancelled</li>
+                    <li>Problem Fixed Itself</li>
+                    <li>Tech Was Late</li>
+                </ul>
+                
+                <p><strong>Automated Messages:</strong> Sent based on disposition type</p>
+                
+                <div class="workflow-step">
+                    <p><strong>Price Issue:</strong></p>
+                    <p><em>"Hey [Name], it's Tim here from Irbis HVAC. Looks like our pricing may not be the right fit for your project at [Address]. We totally understand. Please let us know if you change your mind. We'd love to work with you. Let's keep in touch."</em></p>
+                </div>
+                
+                <div class="workflow-step">
+                    <p><strong>Went With Competitor:</strong></p>
+                    <p><em>"Hey [Name]. This is Tim from Irbis HVAC, looks like you went with another crew for your project at [Address]. On behalf of the team, while we're bummed to miss out, we're still rooting for your project. That said, if things change or you ever need a second opinion, we'd love a chance to impress you in the future..."</em></p>
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO DECIDE:</strong> After Disposition, do leads stay here forever? Or move to Lead Nurture after X months for re-engagement? Consider win-back campaign.
+                </div>
+                
+                <h2>📝 STAGE 10: Customer Nurture</h2>
+                
+                <p><strong>Entry Trigger:</strong> Job marked complete in ServiceTitan (with no open estimates)</p>
+                
+                <p><strong>What Happens:</strong> Quarterly check-in campaigns for past customers</p>
+                
+                <p><strong>4-Quarter Campaign:</strong></p>
+                
+                <table>
+                    <tr>
+                        <th>Quarter</th>
+                        <th>Theme</th>
+                    </tr>
+                    <tr>
+                        <td>Q1 (Jan-Mar)</td>
+                        <td>Winter check-in - Unit holding up?</td>
+                    </tr>
+                    <tr>
+                        <td>Q2 (Apr-Jun)</td>
+                        <td>Have you gotten AC maintenance for summer yet?</td>
+                    </tr>
+                    <tr>
+                        <td>Q3 (Jul-Sep)</td>
+                        <td>Any weird noises? Rooms too hot/cold? Thermostat upgrade?</td>
+                    </tr>
+                    <tr>
+                        <td>Q4 (Oct-Dec)</td>
+                        <td>Unit ready for winter? Happy Holidays!</td>
+                    </tr>
+                </table>
+                
+                <div class="success-box">
+                    <strong>✅ STATUS:</strong> Quarterly nurture working. Keeps past customers engaged for repeat business.
+                </div>
+                
+                <h2>🤖 Key Automations Summary</h2>
+                
+                <table>
+                    <tr>
+                        <th>Automation</th>
+                        <th>Trigger</th>
+                        <th>Action</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Greeting Message</td>
+                        <td>New opportunity created</td>
+                        <td>Send source-specific SMS/email + notify CSR</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Follow-Up Sequence</td>
+                        <td>Move to Follow Up stage</td>
+                        <td>4 messages over days</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Typeform Sequence</td>
+                        <td>Typeform submission</td>
+                        <td>5 messages (special flow)</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Estimate Follow-Up</td>
+                        <td>ST estimate created</td>
+                        <td>3 SMS messages</td>
+                        <td>✅ Working (emails disabled)</td>
+                    </tr>
+                    <tr>
+                        <td>Job Intro</td>
+                        <td>Job booked in ST</td>
+                        <td>Send intro message</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Reschedule Attempt</td>
+                        <td>Job canceled in ST</td>
+                        <td>2 messages to reschedule</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Lead Nurture</td>
+                        <td>7 days no booking</td>
+                        <td>Monthly campaigns (12 months)</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Nurture</td>
+                        <td>ST job complete</td>
+                        <td>Quarterly campaigns</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>ReferPro Callback</td>
+                        <td>Referral received</td>
+                        <td>Create opportunity in Callback</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Voice AI Callback</td>
+                        <td>AI handled call</td>
+                        <td>Create opportunity in Callback + email CSR</td>
+                        <td>⚠️ Needs testing</td>
+                    </tr>
+                </table>
+                
+                <h2>🔗 ServiceTitan → GHL Trigger Mappings</h2>
+                
+                <p>These are the automations NSA configured to sync ServiceTitan events with GHL stages:</p>
+                
+                <table>
+                    <tr>
+                        <th>ServiceTitan Event</th>
+                        <th>GHL Stage</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td>Job Scheduled</td>
+                        <td>Job Scheduled</td>
+                        <td>✅ Working (15min polling)</td>
+                    </tr>
+                    <tr>
+                        <td>Job Canceled</td>
+                        <td>See cancellation tags below</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Job Complete + sold estimate</td>
+                        <td>Review (not used - ReferPro handles)</td>
+                        <td>✅ Disabled (correct)</td>
+                    </tr>
+                    <tr>
+                        <td>Job Complete + no estimate</td>
+                        <td>Customer Nurture</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td>Job Complete + open estimate</td>
+                        <td>Estimate Sent</td>
+                        <td>❓ Seems backward - clarify</td>
+                    </tr>
+                    <tr>
+                        <td>Jobs in Progress</td>
+                        <td>Job In Progress</td>
+                        <td>✅ Working (GHL paused)</td>
+                    </tr>
+                    <tr>
+                        <td>Estimate Dismissed</td>
+                        <td>Lead Nurture</td>
+                        <td>✅ Working</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Cancellation Reasons → Tags → GHL Stages:</strong></p>
+                <ul>
+                    <li><strong>"Competitor arrived"</strong> → Tag "Competitor arrived" → Disposition</li>
+                    <li><strong>"Customer not home"</strong> → Tag "Customer not home" → Disposition</li>
+                    <li><strong>"Duplicate entry"</strong> → Tag "Duplicate entry" → Disposition</li>
+                    <li><strong>"Job Cancelled"</strong> → Tag "Job Cancelled" → Disposition</li>
+                    <li><strong>"Problem fixed itself"</strong> → Tag "Problem fixed itself" → Disposition</li>
+                    <li><strong>"Tech was late"</strong> → Tag "Tech was late" → Disposition</li>
+                </ul>
+                
+                <h2>🚨 Known Issues & NSA TO-DO List</h2>
+                
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL ISSUES:</strong>
+                    <ol>
+                        <li><strong>Unassigned Tags:</strong> Many tags not being processed by GHL, causing leads to fall through cracks. NSA must monitor and attribute all unassigned tags.</li>
+                        <li><strong>API Sync Unreliable:</strong> Multiple cases of opportunities not updating stages when ST changes. NSA investigating root cause.</li>
+                        <li><strong>Call Attribution Missing:</strong> Phone numbers not properly mapped to sources in some cases. NSA working on phone attribution workflows.</li>
+                        <li><strong>Google LSA Notifications:</strong> Text leads from LSA not triggering email notifications to CSRs.</li>
+                    </ol>
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 NSA MUST CLARIFY:</strong>
+                    <ul>
+                        <li>Holding stage purpose and implementation</li>
+                        <li>Job In Progress - necessary or can be removed?</li>
+                        <li>Automated follow-up behavior when CSR manually engages</li>
+                        <li>DND (Do Not Disturb) handling automation</li>
+                        <li>Voice AI opportunity creation logic</li>
+                        <li>Website chat widget stage mapping</li>
+                        <li>Custom GHL email design (which emails need it?)</li>
+                        <li>Job Canceled → next stage after reschedule attempts</li>
+                        <li>Disposition → re-engagement strategy</li>
+                        <li>Lead/Customer Nurture transitions for booked leads</li>
+                    </ul>
+                </div>
+                
+                <h2>✅ NSA Completed Updates (Dec 2024)</h2>
+                
+                <div class="success-box">
+                    <strong>✅ COMPLETED:</strong>
+                    <ul>
+                        <li>Added Source field to callback and appointment notifications</li>
+                        <li>Text Bot turned OFF (was causing issues)</li>
+                        <li>Fixed Call DND Workflow to reference correct field</li>
+                        <li>Removed 20-minute wait time for callbacks</li>
+                        <li>Confirmed voice bot no longer offers free estimates</li>
+                        <li>Excluded ZIP 94536 (Fremont) from service area</li>
+                        <li>Changed keyword from "ban" to "Stop"</li>
+                        <li>Fixed duplicate Lead Nurture trigger (test contact issue)</li>
+                    </ul>
+                </div>
+                
+                <!-- EDIT ZONE: GoHighLevel -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO EDIT GOHIGHLEVEL SECTION:</strong><br>
+                    1. To add new stage: Copy any stage section (h2 header + content)<br>
+                    2. To update automation: Find the automation in the tables above<br>
+                    3. To add NSA task: Add to "NSA MUST CLARIFY" or "NSA TO-DO" lists<br>
+                    4. Mark completed items with ✅ and move to "Completed Updates"<br>
+                    5. Always commit with description of what changed
+                </div>
+            </div>
+            
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 4: SERVICETITAN
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="servicetitan" class="tab-content">
+                <h1>🔧 ServiceTitan Integration</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>ServiceTitan is Irbis HVAC's preferred job management platform. It handles all appointment booking, technician dispatch, job tracking, and customer communication (confirmations/reminders).</p>
+                
+                <div class="info-box">
+                    <strong>💡 SERVICETITAN'S ROLE:</strong> ServiceTitan is the system of record for all scheduled work. When a job is booked in ST, it automatically syncs to GHL. ST sends ALL appointment confirmations and reminders - GHL does NOT duplicate these messages.
+                </div>
+                
+                <h2>🔗 GHL ↔ ServiceTitan Integration</h2>
+                
+                <p><strong>Sync Method:</strong> GHL polls ServiceTitan API every 15 minutes for updates</p>
+                
+                <p><strong>What Syncs:</strong></p>
+                <ul>
+                    <li><strong>GHL → ST:</strong> New leads, customer contact info, lead source, notes</li>
+                    <li><strong>ST → GHL:</strong> Job status changes (scheduled, in progress, complete, canceled), estimate status</li>
+                </ul>
+                
+                <table>
+                    <tr>
+                        <th>ServiceTitan Event</th>
+                        <th>GHL Action</th>
+                        <th>Timing</th>
+                    </tr>
+                    <tr>
+                        <td>Job Scheduled</td>
+                        <td>Move opp to "Job Scheduled" stage</td>
+                        <td>Within 15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Job Starts (In Progress)</td>
+                        <td>Move to "Job In Progress" (GHL paused)</td>
+                        <td>Within 15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Job Complete</td>
+                        <td>Move to "Customer Nurture" or trigger review</td>
+                        <td>Within 15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Job Canceled</td>
+                        <td>Move to "Job Canceled" OR "Disposition"</td>
+                        <td>Within 15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Estimate Created</td>
+                        <td>Move to "Estimate Sent" stage</td>
+                        <td>Within 15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Estimate Dismissed</td>
+                        <td>Move to "Lead Nurture"</td>
+                        <td>Within 15 minutes</td>
+                    </tr>
+                </table>
+                
+                <h2>📋 ServiceTitan Schedule Pro Widget</h2>
+                
+                <p><strong>Location:</strong> Embedded on irbishvac.com main website</p>
+                
+                <p><strong>What It Does:</strong></p>
+                <ul>
+                    <li>Customers can see REAL-TIME availability from ServiceTitan calendar</li>
+                    <li>Book appointments directly without calling or filling forms</li>
+                    <li>Creates job immediately in ServiceTitan</li>
+                </ul>
+                
+                <p><strong>Integration Flow:</strong></p>
+                <div class="code-block">
+Customer books via widget → Job created in ST → GHL polls ST → Opportunity synced to GHL
+                </div>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO CLARIFY WITH NSA:</strong> When someone books via ST widget, does GHL create opportunity in "New Lead" first (then → Job Scheduled), or does it sync directly to "Job Scheduled" stage?
+                </div>
+                
+                <h2>📞 Campaign Phone Numbers</h2>
+                
+                <p>ServiceTitan uses "campaign numbers" to track which marketing channels drive calls:</p>
+                
+                <p><strong>How It Works:</strong></p>
+                <ol>
+                    <li>Customer calls GHL tracking number</li>
+                    <li>GHL logs source and forwards to ST campaign number</li>
+                    <li>ST logs call under that campaign for reporting</li>
+                    <li>Call then forwards to Dialpad for CSR pickup</li>
+                </ol>
+                
+                <div class="info-box">
+                    <strong>💡 FORWARDING NUMBERS:</strong> The ST campaign numbers in the "Lead Sources" tab are ServiceTitan's internal forwarding numbers. These help ST track campaign efficiency separate from GHL tracking.
+                </div>
+                
+                <h2>📊 ST Bookings & Lead Assignment</h2>
+                
+                <p><strong>CSR Workflow:</strong></p>
+                <ol>
+                    <li>When new lead arrives in GHL, CSR must ALSO assign themselves in ST Bookings</li>
+                    <li>Choose correct channel/source in ST (must match GHL Opportunity Source)</li>
+                    <li>This ensures:
+                        <ul>
+                            <li>Lead appears in CSR's ST queue</li>
+                            <li>Proper channel attribution for reporting</li>
+                            <li>Seamless handoff to scheduling/dispatch</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <div class="warning-box">
+                    <strong>⚠️ CHANNEL ACCURACY CRITICAL:</strong> If lead source/channel is wrong in ST, all reporting is wrong. CSRs must verify source matches between GHL and ST.
+                </div>
+                
+                <h2>✅ What ST Handles (GHL Does NOT)</h2>
+                
+                <table>
+                    <tr>
+                        <th>Function</th>
+                        <th>System</th>
+                    </tr>
+                    <tr>
+                        <td>Appointment confirmations</td>
+                        <td>ServiceTitan ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Appointment reminders</td>
+                        <td>ServiceTitan ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Estimate follow-up emails (beautifully designed)</td>
+                        <td>ServiceTitan ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Technician dispatch & routing</td>
+                        <td>ServiceTitan ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Job notes & photos</td>
+                        <td>ServiceTitan ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Invoicing & payments</td>
+                        <td>ServiceTitan ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Estimate follow-up SMS (simple text)</td>
+                        <td>GHL ✅</td>
+                    </tr>
+                    <tr>
+                        <td>Lead nurture campaigns</td>
+                        <td>GHL ✅</td>
+                    </tr>
+                </table>
+                
+                <h2>🚨 Known API Sync Issues</h2>
+                
+                <div class="warning-box">
+                    <strong>⚠️ SYNC RELIABILITY:</strong> Multiple instances documented where ST → GHL sync failed or delayed beyond 15 minutes. Examples include opportunities stuck in wrong stages (e.g., "Job In Progress" when should be "Estimate Sent").
+                </div>
+                
+                <p><strong>Reported Issues:</strong></p>
+                <ul>
+                    <li>Opportunities not updating when job status changes in ST</li>
+                    <li>Est imates created but GHL doesn't move to "Estimate Sent"</li>
+                    <li>Random sync failures with no pattern identified</li>
+                </ul>
+                
+                <div class="address-later-box">
+                    <strong>📝 NSA MUST INVESTIGATE:</strong>
+                    <ul>
+                        <li>Root cause of API sync failures (ST API? GHL API? Zapier? Network?)</li>
+                        <li>Pattern to failures (certain sources? times? random?)</li>
+                        <li>Implement alerting when sync fails (don't fail silently)</li>
+                        <li>Build backup/fallback mechanism</li>
+                    </ul>
+                </div>
+                
+                <div class="success-box">
+                    <strong>✅ WHAT'S WORKING:</strong> ServiceTitan as core job management system is reliable. The platform itself is stable - it's the GHL sync that has occasional issues. ST handles all customer communications flawlessly.
+                </div>
+                
+                <!-- EDIT ZONE: ServiceTitan -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO EDIT SERVICETITAN SECTION:</strong><br>
+                    Find <code>&lt;!-- EDIT ZONE: ServiceTitan --&gt;</code> in HTML.<br>
+                    Update sync mappings, add new ST features, document resolved issues.<br>
+                    Keep focused on integration points with GHL - don't document internal ST features unless relevant to workflow.
+                </div>
+            </div>
+            
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 5: TECHNICAL STACK
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="platforms" class="tab-content">
+                <h1>🛠️ Complete Technical Stack</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>Comprehensive inventory of all platforms, tools, and services that power Irbis HVAC's digital operations.</p>
+                
+                <h2>🌐 Website & Hosting</h2>
+                
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Platform</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Main Website</strong></td>
+                        <td>Webflow (design/CMS)<br>Webflow (hosting)</td>
+                        <td>irbishvac.com - Corporate site, blog, service pages</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Landing Pages</strong></td>
+                        <td>Webflow (separate project)</td>
+                        <td>call.irbishvac.com - Paid ad landing pages only</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Domain Management</strong></td>
+                        <td>Squarespace</td>
+                        <td>DNS records, domain registration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forms</strong></td>
+                        <td>Webflow native forms</td>
+                        <td>Contact forms, service requests</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Design/Prototyping</strong></td>
+                        <td>Figma</td>
+                        <td>Website mockups, design assets</td>
+                    </tr>
+                </table>
+                
+                <h3>Website Tracking & Widgets:</h3>
+                <ul>
+                    <li><strong>ServiceTitan Schedule Pro:</strong> Booking widget (embedded)</li>
+                    <li><strong>GoHighLevel WebChat:</strong> Live chat (embedded)</li>
+                    <li><strong>RetellAI Widget:</strong> Voice AI for phone inquiries (embedded)</li>
+                    <li><strong>Google Analytics:</strong> Traffic tracking and analysis</li>
+                    <li><strong>Google Tag Manager:</strong> Tag and conversion tracking</li>
+                    <li><strong>Facebook Pixel:</strong> Ad tracking and retargeting</li>
+                    <li><strong>Termly:</strong> Cookie consent banner (blocks tracking until consent)</li>
+                    <li><strong>Call Tracking Scripts:</strong> Phone number attribution</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <strong>⚠️ PRIVACY COMPLIANCE:</strong> Termly consent banner blocks ALL tracking scripts (Analytics, Facebook Pixel, etc.) until user provides consent. This is legally required due to recent lawsuit. Do NOT disable Termly or bypass consent checks.
+                </div>
+                
+                <h2>🎯 Core Business Systems</h2>
+                
+                <table>
+                    <tr>
+                        <th>System</th>
+                        <th>Platform</th>
+                        <th>Primary Use</th>
+                        <th>Login/Access</th>
+                    </tr>
+                    <tr>
+                        <td><strong>CRM & Automation</strong></td>
+                        <td>GoHighLevel</td>
+                        <td>Lead management, conversations, automation workflows, pipeline tracking</td>
+                        <td>app.gohighlevel.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Job Management</strong></td>
+                        <td>ServiceTitan</td>
+                        <td>Scheduling, dispatch, invoicing, estimates, customer records</td>
+                        <td>go.servicetitan.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phone System</strong></td>
+                        <td>Dialpad</td>
+                        <td>Call routing, recording, team communication</td>
+                        <td>dialpad.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Voice AI</strong></td>
+                        <td>RetellAI</td>
+                        <td>Automated call handling (after hours & busy)</td>
+                        <td>retellai.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Integration Engine</strong></td>
+                        <td>Zapier</td>
+                        <td>Connects all systems, automates data flow</td>
+                        <td>zapier.com</td>
+                    </tr>
+                </table>
+                
+                <h2>📞 Phone & Communication</h2>
+                
+                <table>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Dialpad</strong></td>
+                        <td>Main phone system, call routing, call recording</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RetellAI</strong></td>
+                        <td>Voice AI platform - handles 80%+ of after-hours calls</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lace AI</strong></td>
+                        <td>Call analysis & QA coaching (analyzes CSR performance)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Slack</strong></td>
+                        <td>Internal team communication</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telegram</strong></td>
+                        <td>Internal team communication (alternative)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Workspace</strong></td>
+                        <td>Email (support@irbishvac.com, etc.)</td>
+                    </tr>
+                </table>
+                
+                <div class="info-box">
+                    <strong>💡 RETELLAI vs LACE AI:</strong>
+                    <ul>
+                        <li><strong>RetellAI:</strong> Handles customer conversations (Voice AI that answers calls)</li>
+                        <li><strong>Lace AI:</strong> Analyzes CSR calls for quality/coaching (does NOT talk to customers)</li>
+                    </ul>
+                </div>
+                
+                <h2>📊 Marketing & Advertising</h2>
+                
+                <table>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Purpose</th>
+                        <th>Monthly Spend</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Ads</strong></td>
+                        <td>Paid search & display advertising</td>
+                        <td>Part of $7,000+ Google total</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google LSA</strong></td>
+                        <td>Local Services Ads</td>
+                        <td>Part of $7,000+ Google total</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Business Profile</strong></td>
+                        <td>Local search & maps presence</td>
+                        <td>Part of $7,000+ Google total</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Organic SEO</strong></td>
+                        <td>Search engine optimization services</td>
+                        <td>Part of $7,000+ Google total</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Facebook Ads</strong></td>
+                        <td>Social media advertising</td>
+                        <td>(separate budget)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TikTok Ads</strong></td>
+                        <td>Social media advertising</td>
+                        <td>(separate budget)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MailSharks</strong></td>
+                        <td>Direct mail campaigns</td>
+                        <td>(varies)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LetterLabs</strong></td>
+                        <td>Direct mail campaigns</td>
+                        <td>(varies)</td>
+                    </tr>
+                </table>
+                
+                <h2>🔧 Lead Generation Partners</h2>
+                
+                <table>
+                    <tr>
+                        <th>Partner</th>
+                        <th>Type</th>
+                        <th>Integration</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Switch Is On</strong></td>
+                        <td>Electrification platform</td>
+                        <td>Email parser → Zapier</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rheem Pro</strong></td>
+                        <td>Manufacturer leads</td>
+                        <td>Email parser → Zapier</td>
+                        <td>✅ Working</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Carrier</strong></td>
+                        <td>Manufacturer leads</td>
+                        <td>Manual CSR entry</td>
+                        <td>⚠️ Limited info provided</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EnergySage</strong></td>
+                        <td>Solar platform</td>
+                        <td>Manual CSR check</td>
+                        <td>⚠️ Low volume</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quilt</strong></td>
+                        <td>Heat pump platform</td>
+                        <td>Manual CSR check</td>
+                        <td>⚠️ Testing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yelp</strong></td>
+                        <td>Reviews & leads (2 accounts)</td>
+                        <td>Not connected</td>
+                        <td>❓ To evaluate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ReferPro</strong></td>
+                        <td>Referral automation</td>
+                        <td>Zapier → GHL</td>
+                        <td>✅ Working perfectly</td>
+                    </tr>
+                </table>
+                
+                <h2>📝 Forms & Surveys</h2>
+                
+                <ul>
+                    <li><strong>Typeform:</strong> Online estimate tool (multi-step form) - primarily for Facebook ads</li>
+                    <li><strong>Webflow Forms:</strong> Native forms on website (contact, service requests)</li>
+                    <li><strong>ServiceTitan Forms:</strong> Embedded booking widget on website</li>
+                </ul>
+                
+                <h2>📋 Project Management & Documentation</h2>
+                
+                <table>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Notion</strong></td>
+                        <td>Task management, project tracking, knowledge base</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Sheets</strong></td>
+                        <td>Reports Sheet (daily lead tracking), various reporting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GitHub Pages</strong></td>
+                        <td>This infrastructure documentation site</td>
+                    </tr>
+                </table>
+                
+                <h2>🔗 Integration Architecture</h2>
+                
+                <p><strong>How Everything Connects:</strong></p>
+                
+                <div class="code-block">
+MARKETING CHANNELS (Ads, Organic, 3rd Party)
+        ↓
+WEBSITE (Webflow) or PLATFORMS (LSA, Switch Is On, etc.)
+        ↓
+ZAPIER (Integration Engine)
+        ↓
+GOHIGHLEVEL (CRM - Lead Capture)
+        ↓
+SERVICETITAN (Job Management)
+        ↓
+DIALPAD (Phone System)
+        ↓
+CSRs + TECHNICIANS (Service Delivery)
+                </div>
+                
+                <h2>🔐 Critical Access Points</h2>
+                
+                <div class="warning-box">
+                    <strong>⚠️ PASSWORD SECURITY:</strong>
+                    <ul>
+                        <li>All platform credentials stored in company password manager</li>
+                        <li>Two-factor authentication enabled on all critical systems</li>
+                        <li>Regular access audits for departed employees</li>
+                        <li>API keys rotated quarterly</li>
+                    </ul>
+                </div>
+                
+                <h2>💰 Monthly Technology Costs (Approximate)</h2>
+                
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Estimated Cost</th>
+                    </tr>
+                    <tr>
+                        <td>Google Marketing (Ads + LSA + GBP + SEO)</td>
+                        <td>$7,000+</td>
+                    </tr>
+                    <tr>
+                        <td>GoHighLevel</td>
+                        <td>$300-500</td>
+                    </tr>
+                    <tr>
+                        <td>ServiceTitan</td>
+                        <td>$500-800</td>
+                    </tr>
+                    <tr>
+                        <td>Dialpad</td>
+                        <td>$100-200</td>
+                    </tr>
+                    <tr>
+                        <td>RetellAI</td>
+                        <td>$100-300</td>
+                    </tr>
+                    <tr>
+                        <td>Zapier</td>
+                        <td>$50-100</td>
+                    </tr>
+                    <tr>
+                        <td>Webflow</td>
+                        <td>$50-150</td>
+                    </tr>
+                    <tr>
+                        <td>Other (hosting, tools, subscriptions)</td>
+                        <td>$200-400</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Tech Stack</strong></td>
+                        <td><strong>~$8,000-10,000/month</strong></td>
+                    </tr>
+                </table>
+                
+                <div class="address-later-box">
+                    <strong>📝 TO UPDATE:</strong> Get exact monthly costs for each platform from accounting. Costs listed above are estimates.
+                </div>
+                
+                <!-- EDIT ZONE: Technical Stack -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO EDIT TECHNICAL STACK:</strong><br>
+                    Find <code>&lt;!-- EDIT ZONE: Technical Stack --&gt;</code><br>
+                    Add new platforms to appropriate table, update costs, document new integrations.<br>
+                    Keep organized by category (Website, Core Systems, Marketing, etc.)
+                </div>
+            </div>
+            
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 6: CSR TRAINING (from original, preserved exactly)
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="csr-training" class="tab-content">
+                <h1>📚 CSR Training Handbook</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>Complete workflow and procedures for Customer Service Representatives handling incoming leads and customer communications.</p>
+                
+                <div class="info-box">
+                    <strong>⚠️ CRITICAL:</strong>
+                    All CSRs must follow this workflow exactly. Each step is designed to maximize lead conversion and ensure no customer falls through the cracks.
+                </div>
+
+                <!-- STEP 1 -->
+                <div class="workflow-step">
+                    <h2>1. Lead Notification & Initial Automation</h2>
+                    <ul>
+                        <li>New leads will trigger a notification to the <strong>Support Email (support@irbishvac.com)</strong></li>
+                        <li>The <strong>AI bot</strong> will send a greeting message automatically once, and then stop all interaction</li>
+                        <li><strong>CSRs must immediately take over</strong> the conversation once the greeting is sent</li>
+                    </ul>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="workflow-step">
+                    <h2>2. CSR Takeover & Immediate Actions</h2>
+                    <p><strong>Upon receiving a new lead:</strong></p>
+                    
+                    <div class="sub-steps">
+                        <div class="sub-step">
+                            <h3>a. Take Over the Conversation</h3>
+                            <ul>
+                                <li>Open the lead in GHL and manually take control from the bot</li>
+                                <li>Respond to the customer if they reply after the greeting</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sub-step">
+                            <h3>b. Make an Immediate Phone Call</h3>
+                            <ul>
+                                <li>Call the customer right away</li>
+                                <li>If they do not answer, leave a voicemail with clear instructions on how to contact us back</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sub-step">
+                            <h3>c. Assign the Lead in ST Bookings</h3>
+                            <ul>
+                                <li>At the same time, the CSR must promptly assign the lead to themselves in ST Bookings under the correct channel</li>
+                                <li><strong>Channel must match</strong> the Opportunity Source from GHL (critical for reporting accuracy)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sub-step">
+                            <h3>d. Leave a Note in GHL</h3>
+                            <ul>
+                                <li>If the customer cannot be reached, log a note in GHL summarizing your attempt (call, voicemail, text, emails)</li>
+                                <li>Use custom "Follow-Ups" field to track attempt number (1st, 2nd, 3rd, 4th, 5th)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="workflow-step">
+                    <h2>3. Next Day: Lead Moved to Follow-Up Stage</h2>
+                    <ul>
+                        <li>Lead is automatically moved into the <strong>Follow-Up stage</strong> after 1 day</li>
+                        <li>This ensures customers continue receiving automated follow-up reminders, while CSRs continue manual outreach</li>
+                        <li>Automated messages act as SUPPLEMENT to your manual work (not replacement)</li>
+                    </ul>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="workflow-step">
+                    <h2>4. Update the Reports Sheet</h2>
+                    <ul>
+                        <li>Every new lead must be added to the <strong>Reports Sheet (Google Sheets)</strong> the same day</li>
+                        <li><strong>Include:</strong>
+                            <ul>
+                                <li>Lead source / Opportunity Source</li>
+                                <li>CSR handling it</li>
+                                <li>Date received</li>
+                                <li>Current status</li>
+                                <li>Next action planned</li>
+                            </ul>
+                        </li>
+                        <li>This sheet is checked by management daily - keep it current</li>
+                    </ul>
+                </div>
+
+                <!-- STEP 5 -->
+                <div class="workflow-step">
+                    <h2>5. Follow-Up Cycle (7 Days)</h2>
+                    <p>For all leads that are not booked immediately:</p>
+                    
+                    <h3>Days 1–7 Strategy:</h3>
+                    <ul>
+                        <li>Daily manual follow-up consisting of:
+                            <ul>
+                                <li><strong>2 phone calls</strong> (morning and evening)</li>
+                                <li><strong>2 text messages</strong></li>
+                                <li><strong>1-2 emails</strong></li>
+                            </ul>
+                        </li>
+                        <li>Update "Follow-Ups" custom field in GHL after each attempt</li>
+                        <li>Continue updating notes daily</li>
+                        <li>Keep the lead in the <strong>Follow-Up stage</strong> during this entire period</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ PERSISTENCE PAYS:</strong> Studies show it takes 8-12 touches to convert a lead. Don't give up after 2-3 attempts. Be professional but persistent.
+                    </div>
+                </div>
+
+                <!-- STEP 6 -->
+                <div class="workflow-step">
+                    <h2>6. Lead Resolution</h2>
+                    <p>At the end of the 7-day follow-up cycle, one of three things happens:</p>
+                    
+                    <div class="sub-steps">
+                        <div class="sub-step">
+                            <h3>A. ✅ Booked</h3>
+                            <ul>
+                                <li>Schedule the job in ST Bookings (if not already scheduled)</li>
+                                <li>GHL will automatically update pipeline to <strong>Job Scheduled</strong> within 15 minutes</li>
+                                <li>Update the Reports Sheet with "Booked" status</li>
+                                <li>Add final notes with appointment details</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sub-step">
+                            <h3>B. 📋 Not Booked → Moved to Lead Nurture</h3>
+                            <ul>
+                                <li>If the customer does not respond or declines after 7 days, manually move the lead to the <strong>Lead Nurture stage</strong> in GHL</li>
+                                <li>This places the lead in long-term automated monthly nurturing sequences</li>
+                                <li>They'll receive seasonal check-in messages for up to 12 months</li>
+                                <li>If they respond to nurture messages, move back to Follow-Up</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sub-step">
+                            <h3>C. 🗑️ Dismiss From ST Bookings</h3>
+                            <ul>
+                                <li>After moving the lead to Lead Nurture in GHL, dismiss the lead from ST Bookings</li>
+                                <li>Add final notes in ST summarizing:
+                                    <ul>
+                                        <li>Total call attempts</li>
+                                        <li>Total texts sent</li>
+                                        <li>Voicemails left</li>
+                                        <li>Customer responses (if any)</li>
+                                        <li>Reason for dismissal</li>
+                                    </ul>
+                                </li>
+                                <li>Update Reports Sheet with "Moved to Nurture" status</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 7 -->
+                <div class="workflow-step">
+                    <h2>7. Channel Ownership & Organization</h2>
+                    <p><strong>Each CSR is assigned specific lead channels/sources:</strong></p>
+                    <ul>
+                        <li>Use filters in GHL to view only YOUR assigned channels</li>
+                        <li>Filter by <strong>Opportunity Source</strong> field to find your leads</li>
+                        <li><strong>Daily responsibilities:</strong>
+                            <ul>
+                                <li>Check all stages in your pipeline (New Lead, Follow-Up, Callback, etc.)</li>
+                                <li>Ensure all conversations are responded to within 1 hour during business hours</li>
+                                <li>Keep your pipeline organized - move leads to correct stages</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>Also maintain native platform inboxes:</strong></p>
+                    <ul>
+                        <li><strong>Google LSA:</strong> Check platform directly for new messages (GHL notifications not working yet)</li>
+                        <li><strong>Carrier:</strong> Check email for new address-only leads, create manually in GHL/ST</li>
+                        <li><strong>EnergySage:</strong> Check platform directly (low volume)</li>
+                        <li><strong>Quilt:</strong> Check platform directly (testing phase)</li>
+                        <li><strong>Email (support@irbishvac.com):</strong> Monitor for automated leads (Switch Is On, Rheem) and direct inquiries</li>
+                    </ul>
+                </div>
+
+                <!-- STEP 8 -->
+                <div class="workflow-step">
+                    <h2>8. Email Monitoring & Manual Lead Entry</h2>
+                    <ul>
+                        <li>Always check <strong>support@irbishvac.com</strong> throughout the day</li>
+                        <li>For Carrier, EnergySage, and Quilt leads that require manual entry:
+                            <ol>
+                                <li>Create contact in GHL with all available info</li>
+                                <li>Create opportunity in GHL with correct Opportunity Source</li>
+                                <li>Create customer in ST Bookings under correct channel</li>
+                                <li>Assign to yourself in both systems</li>
+                                <li>Add to Reports Sheet</li>
+                                <li>Begin follow-up immediately</li>
+                            </ol>
+                        </li>
+                        <li>CSRs are responsible for ensuring no lead is overlooked or left unassigned</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ ACCURACY CRITICAL:</strong> When manually creating leads, Opportunity Source and Lead Source fields MUST be filled correctly. If these are wrong or empty, leads become invisible to reporting and other CSRs.
+                    </div>
+                </div>
+
+                <!-- Summary Box -->
+                <div class="info-box" style="margin-top: 40px;">
+                    <strong>📋 QUICK REFERENCE CHECKLIST</strong>
+                    <ol>
+                        <li>✅ Get lead notification (email to support@irbishvac.com)</li>
+                        <li>✅ Take over from AI bot in GHL</li>
+                        <li>✅ Call immediately + leave voicemail if no answer</li>
+                        <li>✅ Assign in ST Bookings under correct channel</li>
+                        <li>✅ Log note in GHL, update "Follow-Ups" field</li>
+                        <li>✅ Add to Reports Sheet same day</li>
+                        <li>✅ Lead auto-moves to Follow-Up after 1 day</li>
+                        <li>✅ Daily follow-up: 2 calls, 2 texts, 1-2 emails (7 days)</li>
+                        <li>✅ After 7 days: Book OR move to Lead Nurture OR Disposition</li>
+                        <li>✅ Update all systems + Reports Sheet with resolution</li>
+                        <li>✅ Dismiss from ST if not booked (after moving to Nurture)</li>
+                    </ol>
+                </div>
+                
+                <h2>💬 Consent & Compliance</h2>
+                
+                <div class="warning-box">
+                    <strong>⚠️ MARKETING SMS CONSENT REQUIRED:</strong>
+                    <ul>
+                        <li>Marketing SMS requires WRITTEN consent under TCPA (federal law)</li>
+                        <li>Penalties: $500-$1,500 PER VIOLATION</li>
+                        <li>When booking appointments by phone, verbally confirm: "Is it okay to send you text reminders about your appointment?" (Transactional SMS - allowed)</li>
+                        <li>For MARKETING texts (promotions, follow-ups), need checkbox consent from website form</li>
+                        <li>New "consent" field being added to GHL - will be required before sending marketing messages</li>
+                    </ul>
+                </div>
+
+                <!-- EDIT ZONE: CSR Training -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO EDIT CSR TRAINING:</strong><br>
+                    Find <code>&lt;!-- EDIT ZONE: CSR Training --&gt;</code><br>
+                    To add new procedures, copy any <code>&lt;div class="workflow-step"&gt;</code> block and modify the content.<br>
+                    Keep procedures action-oriented with clear numbered steps.<br>
+                    Use warning boxes for critical compliance/legal items.
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════════════
+                 TAB 7: MAINTENANCE & EDITING GUIDE
+                 ═══════════════════════════════════════════════════════════════════ -->
+            
+            <div id="maintenance" class="tab-content">
+                <h1>⚙️ Maintenance & Editing Guide</h1>
+                <p class="last-updated">Last updated: December 22, 2024</p>
+                
+                <p>How to maintain this documentation site and keep it current. This is your single source of truth - keep it updated!</p>
+                
+                <h2>📝 How to Edit This Site (Step-by-Step)</h2>
+                
+                <div class="workflow-step">
+                    <h3>Option 1: Edit Directly on GitHub (Easiest)</h3>
+                    <ol>
+                        <li>Go to: <strong>https://github.com/irbishvac-docs/infrastructure-map</strong></li>
+                        <li>Click on the <strong>index.html</strong> file</li>
+                        <li>Click the <strong>pencil icon (✏️)</strong> in the top right (says "Edit this file")</li>
+                        <li>Make your changes in the editor</li>
+                        <li>Scroll to bottom where it says "Commit changes"</li>
+                        <li>Add a description of what you changed (e.g., "Updated Google Ads phone numbers")</li>
+                        <li>Click <strong>"Commit changes"</strong></li>
+                        <li>Wait 30-60 seconds</li>
+                        <li>Refresh: <strong>https://irbishvac-docs.github.io/infrastructure-map/</strong></li>
+                        <li>Your changes will be live!</li>
+                    </ol>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Option 2: Edit Locally (Advanced Users)</h3>
+                    <ol>
+                        <li>Clone the repository: <code>git clone https://github.com/irbishvac-docs/infrastructure-map.git</code></li>
+                        <li>Open <code>index.html</code> in your text editor (VS Code, Sublime, Notepad++)</li>
+                        <li>Make changes, save file</li>
+                        <li>Test locally by opening index.html in your browser</li>
+                        <li>Commit and push:
+                            <div class="code-block">git add index.html
+git commit -m "Description of changes"
+git push origin main</div>
+                        </li>
+                        <li>Wait 30-60 seconds, refresh live site</li>
+                    </ol>
+                </div>
+                
+                <h2>🔍 Finding What to Edit</h2>
+                
+                <p><strong>Every major section has an "EDIT ZONE" marker:</strong></p>
+                
+                <div class="code-block">&lt;!-- EDIT ZONE: System Overview --&gt;
+&lt;!-- EDIT ZONE: Lead Sources --&gt;
+&lt;!-- EDIT ZONE: GoHighLevel --&gt;
+&lt;!-- EDIT ZONE: ServiceTitan --&gt;
+&lt;!-- EDIT ZONE: Technical Stack --&gt;
+&lt;!-- EDIT ZONE: CSR Training --&gt;</div>
+                
+                <p><strong>To find your section:</strong></p>
+                <ol>
+                    <li>Open index.html for editing</li>
+                    <li>Use browser search (Ctrl+F or Cmd+F)</li>
+                    <li>Search for: <code>EDIT ZONE: [Section Name]</code></li>
+                    <li>Edit content above that marker</li>
+                </ol>
+                
+                <h2>✏️ Common Editing Tasks</h2>
+                
+                <div class="workflow-step">
+                    <h3>Adding a New Lead Source</h3>
+                    <ol>
+                        <li>Go to Lead Sources tab</li>
+                        <li>Find the appropriate category section (Paid/Organic/3rd Party)</li>
+                        <li>Copy any existing <code>&lt;div class="workflow-step"&gt;...&lt;/div&gt;</code> block</li>
+                        <li>Paste it in the right spot</li>
+                        <li>Update the content: name, type, how it works, attribution</li>
+                        <li>Add to summary table at bottom of Lead Sources section</li>
+                        <li>Commit changes</li>
+                    </ol>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Updating Phone Numbers</h3>
+                    <ol>
+                        <li>Go to Lead Sources tab</li>
+                        <li>Find the phone number table under "Google Ads" section</li>
+                        <li>Update the numbers in the table rows</li>
+                        <li>Also update in System Overview if it appears there</li>
+                        <li>Commit changes</li>
+                    </ol>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Marking NSA Items as Complete</h3>
+                    <ol>
+                        <li>Go to GoHighLevel tab</li>
+                        <li>Find the item in "NSA MUST CLARIFY" or "Known Issues" list</li>
+                        <li>Move it to the "✅ NSA Completed Updates" section</li>
+                        <li>Add date completed</li>
+                        <li>Remove from original location</li>
+                        <li>Commit with note: "NSA completed: [item name]"</li>
+                    </ol>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Adding New GHL Stage</h3>
+                    <ol>
+                        <li>Go to GoHighLevel tab</li>
+                        <li>Copy any existing stage section (h2 heading through end of that stage's content)</li>
+                        <li>Paste in correct order (stages should be in pipeline order)</li>
+                        <li>Update stage name, purpose, triggers, automations</li>
+                        <li>Add to "Pipeline Stages Overview" table at top</li>
+                        <li>Add to "Key Automations Summary" table</li>
+                        <li>Commit changes</li>
+                    </ol>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Updating Technical Stack</h3>
+                    <ol>
+                        <li>Go to Technical Stack tab</li>
+                        <li>Find the appropriate table (Website, Core Systems, Marketing, etc.)</li>
+                        <li>Add new row to table with platform details</li>
+                        <li>Or update existing row with new info</li>
+                        <li>Update monthly costs if changed</li>
+                        <li>Commit changes</li>
+                    </ol>
+                </div>
+                
+                <h2>🎨 Styling Guide</h2>
+                
+                <p><strong>Info Boxes (Blue):</strong></p>
+                <div class="code-block">&lt;div class="info-box"&gt;
+    &lt;strong&gt;💡 TITLE:&lt;/strong&gt;
+    Content here...
+&lt;/div&gt;</div>
+                
+                <p><strong>Warning Boxes (Orange):</strong></p>
+                <div class="code-block">&lt;div class="warning-box"&gt;
+    &lt;strong&gt;⚠️ WARNING:&lt;/strong&gt;
+    Content here...
+&lt;/div&gt;</div>
+                
+                <p><strong>Address Later Boxes (Light Orange):</strong></p>
+                <div class="code-block">&lt;div class="address-later-box"&gt;
+    &lt;strong&gt;📝 TO BE ADDRESSED:&lt;/strong&gt;
+    Content here...
+&lt;/div&gt;</div>
+                
+                <p><strong>Success Boxes (Green):</strong></p>
+                <div class="code-block">&lt;div class="success-box"&gt;
+    &lt;strong&gt;✅ STATUS:&lt;/strong&gt;
+    Content here...
+&lt;/div&gt;</div>
+                
+                <p><strong>Code Blocks (Dark):</strong></p>
+                <div class="code-block">&lt;div class="code-block"&gt;
+Code or flow diagram here
+&lt;/div&gt;</div>
+                
+                <h2>📋 Maintenance Checklist</h2>
+                
+                <h3>✅ Daily Checks (CSR Responsibility)</h3>
+                <ul>
+                    <li>Verify lead notifications working (test with new lead)</li>
+                    <li>Check AI bot greeting sends correctly</li>
+                    <li>Confirm phone routing operational (make test call)</li>
+                    <li>Verify form submissions being captured</li>
+                    <li>Check GHL → ST sync working (verify recent booking synced)</li>
+                </ul>
+                
+                <h3>✅ Weekly Checks (IT/Manager)</h3>
+                <ul>
+                    <li>Review automation workflows in GHL - any errors?</li>
+                    <li>Spot-check UTM tracking accuracy on 5-10 recent leads</li>
+                    <li>Verify lead source attribution is populating correctly</li>
+                    <li>Review Reports Sheet for accuracy vs GHL/ST data</li>
+                    <li>Monitor system performance (slow loads, errors?)</li>
+                    <li>Check Zapier task history for failures</li>
+                </ul>
+                
+                <h3>✅ Monthly Checks (IT Lead)</h3>
+                <ul>
+                    <li>Full audit of all Zapier integrations</li>
+                    <li>Review and update this documentation site</li>
+                    <li>Check for platform updates (GHL, ST, Dialpad, etc.)</li>
+                    <li>Review CSR performance metrics from Lace AI</li>
+                    <li>Update CSR training materials if processes changed</li>
+                    <li>Verify DNS records still correct (use DNS checker tool)</li>
+                    <li>Test disaster recovery: can we access all platforms?</li>
+                    <li>Audit user access - remove departed employees</li>
+                </ul>
+                
+                <h3>✅ Quarterly Checks (IT + Management)</h3>
+                <ul>
+                    <li>Full system performance review</li>
+                    <li>Evaluate new tools/platforms to add</li>
+                    <li>Review monthly technology costs vs budget</li>
+                    <li>Assess lead source ROI - which channels to increase/decrease?</li>
+                    <li>Plan major upgrades or migrations</li>
+                    <li>Review and update documentation completely</li>
+                </ul>
+                
+                <h2>🚨 Troubleshooting Common Issues</h2>
+                
+                <div class="workflow-step">
+                    <h3>Issue: Lead Not Syncing to ServiceTitan</h3>
+                    <p><strong>Check:</strong></p>
+                    <ul>
+                        <li>Is Zapier zap active? (check Zapier dashboard)</li>
+                        <li>Does lead have phone number? (ST requires it)</li>
+                        <li>Does lead have complete address OR no address? (partial = API error)</li>
+                        <li>Check Zapier task history for this lead - any errors?</li>
+                        <li>Manually create in ST if needed, note in GHL</li>
+                    </ul>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Issue: GHL Stage Not Updating from ST</h3>
+                    <p><strong>Check:</strong></p>
+                    <ul>
+                        <li>Wait 15 minutes (polling interval)</li>
+                        <li>Verify job was actually updated in ST (check ST directly)</li>
+                        <li>Check if GHL automation is active (Automations tab in GHL)</li>
+                        <li>Look for error logs in GHL</li>
+                        <li>Contact NSA if persistent</li>
+                    </ul>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Issue: Website Form Not Capturing</h3>
+                    <p><strong>Check:</strong></p>
+                    <ul>
+                        <li>Is Termly consent banner blocking form? (test with consent given)</li>
+                        <li>Check Webflow form settings - connected to correct endpoint?</li>
+                        <li>Verify Zapier zap receiving form submissions</li>
+                        <li>Test form submission yourself</li>
+                        <li>Check browser console for JavaScript errors</li>
+                    </ul>
+                </div>
+                
+                <div class="workflow-step">
+                    <h3>Issue: Phone Not Routing Correctly</h3>
+                    <p><strong>Check:</strong></p>
+                    <ul>
+                        <li>Call the number yourself - where does it route?</li>
+                        <li>Verify forwarding in GHL: Settings → Phone Numbers</li>
+                        <li>Check ST campaign number forwarding</li>
+                        <li>Verify Dialpad routing rules</li>
+                        <li>Test RetellAI trigger (call after hours)</li>
+                    </ul>
+                </div>
+                
+                <h2>📞 Who to Contact for Help</h2>
+                
+                <table>
+                    <tr>
+                        <th>Issue Type</th>
+                        <th>Contact</th>
+                        <th>How</th>
+                    </tr>
+                    <tr>
+                        <td>GHL automation issues</td>
+                        <td>NSA Support</td>
+                        <td>customersupport@nonstopautomation.com</td>
+                    </tr>
+                    <tr>
+                        <td>ServiceTitan problems</td>
+                        <td>ServiceTitan Support</td>
+                        <td>Through ST platform</td>
+                    </tr>
+                    <tr>
+                        <td>Website/Webflow issues</td>
+                        <td>Webflow Support OR Das/IT</td>
+                        <td>support.webflow.com</td>
+                    </tr>
+                    <tr>
+                        <td>Dialpad/phone issues</td>
+                        <td>Dialpad Support</td>
+                        <td>Through Dialpad platform</td>
+                    </tr>
+                    <tr>
+                        <td>RetellAI voice AI issues</td>
+                        <td>RetellAI Support</td>
+                        <td>Through RetellAI platform</td>
+                    </tr>
+                    <tr>
+                        <td>Zapier integration failures</td>
+                        <td>Check Zapier logs first, then contact NSA</td>
+                        <td>zapier.com or NSA</td>
+                    </tr>
+                    <tr>
+                        <td>Documentation site issues</td>
+                        <td>IT Team</td>
+                        <td>Slack/Email</td>
+                    </tr>
+                </table>
+                
+                <h2>💾 Backup & Recovery</h2>
+                
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL:</strong>
+                    <ul>
+                        <li>This documentation site is version-controlled in GitHub - every change is saved</li>
+                        <li>To revert changes: Go to repository → "History" → find old version → revert</li>
+                        <li>GHL and ST have their own backups - contact their support for data recovery</li>
+                        <li>Download exports from all platforms quarterly and store in secure location</li>
+                    </ul>
+                </div>
+                
+                <h2>📚 Additional Resources</h2>
+                
+                <ul>
+                    <li><strong>GitHub Pages Documentation:</strong> https://docs.github.com/pages</li>
+                    <li><strong>HTML Basics:</strong> https://www.w3schools.com/html/</li>
+                    <li><strong>Anthropic Claude Prompting:</strong> https://docs.anthropic.com/claude/docs</li>
+                    <li><strong>GoHighLevel University:</strong> https://university.gohighlevel.com/</li>
+                    <li><strong>ServiceTitan Academy:</strong> https://academy.servicetitan.com/</li>
+                </ul>
+                
+                <!-- EDIT ZONE: Maintenance -->
+                <div class="edit-zone-marker">
+                    <strong>📝 TO EDIT MAINTENANCE SECTION:</strong><br>
+                    Find <code>&lt;!-- EDIT ZONE: Maintenance --&gt;</code><br>
+                    Add new maintenance procedures, update troubleshooting steps, modify checklists as processes evolve.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>Irbis HVAC Digital Infrastructure Map</strong></p>
+        <p>Single Source of Truth | Maintained by IT Team</p>
+        <p>Created by: Das Modubashov | December 2024</p>
+        <p style="margin-top: 10px; font-size: 0.85em;">
+            📧 Questions? Contact IT Team | 🔗 GitHub: <a href="https://github.com/irbishvac-docs/infrastructure-map" target="_blank" style="color: #00B4D8;">irbishvac-docs/infrastructure-map</a>
+        </p>
+    </div>
+
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            var tabbuttons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            
+            // Show current tab and mark button as active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            
+            // Scroll to top of page
+            window.scrollTo(0, 0);
+        }
+        
+        // Optional: Save last viewed tab to localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            var buttons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].addEventListener('click', function(e) {
+                    var tabName = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    localStorage.setItem('lastViewedTab', tabName);
+                });
+            }
+            
+            // Restore last viewed tab on page load
+            var lastTab = localStorage.getItem('lastViewedTab');
+            if (lastTab) {
+                var button = document.querySelector(`button[onclick*="${lastTab}"]`);
+                if (button) {
+                    button.click();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
